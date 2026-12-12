@@ -195,6 +195,56 @@ const SPECIES = {
       ${eye(148, 60, 6)}
       ${blush(154, 72)}`,
   },
+
+  spino: {
+    name: 'Spinosaurus',
+    diet: 'meat',
+    size: 1.35,
+    c: { body: '#e0533d', belly: '#ffd2c4', line: '#93301f', accent: '#ffcc80' },
+    draw: (c) => `
+      <path d="M60 108 Q28 116 4 132 Q36 132 70 126 Z" fill="${c.body}"/>
+      <path d="M52 100 Q58 30 92 32 Q126 30 132 92 Z" fill="${c.accent}"/>
+      <path d="M68 96 L70 48 M84 94 L86 36 M100 94 L100 34 M116 94 L114 44" stroke="${c.line}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+      ${leg(64, 116, 22, 34, c.line)}
+      <ellipse cx="92" cy="106" rx="42" ry="28" fill="${c.body}"/>
+      <ellipse cx="104" cy="114" rx="24" ry="15" fill="${c.belly}" stroke="none"/>
+      ${leg(96, 118, 22, 32, c.body)}
+      <ellipse cx="128" cy="88" rx="16" ry="22" fill="${c.body}"/>
+      <rect x="124" y="62" width="72" height="28" rx="14" fill="${c.body}"/>
+      <ellipse cx="140" cy="68" rx="18" ry="14" fill="${c.body}"/>
+      <polygon points="156,86 159,93 162,87" fill="#fff" stroke="none"/>
+      <polygon points="168,87 171,94 174,87" fill="#fff" stroke="none"/>
+      <polygon points="180,86 183,93 186,86" fill="#fff" stroke="none"/>
+      ${smile('M148 84 Q170 89 192 82')}
+      ${eye(142, 64, 7)}
+      <circle cx="189" cy="70" r="2.5" fill="${c.line}" stroke="none"/>
+      ${blush(152, 78)}
+      <path d="M122 102 q14 2 15 13" fill="none" stroke="${c.line}" stroke-width="7" stroke-linecap="round"/>`,
+  },
+
+  pachy: {
+    name: 'Pachycephalosaurus',
+    diet: 'plants',
+    size: 0.9,
+    c: { body: '#9ccc3c', belly: '#ecf7c8', line: '#5f8420', accent: '#e6a23c' },
+    draw: (c) => `
+      <path d="M62 106 Q30 106 6 122 Q36 128 70 124 Z" fill="${c.body}"/>
+      ${leg(72, 114, 20, 36, c.line)}
+      <ellipse cx="96" cy="104" rx="36" ry="28" fill="${c.body}"/>
+      <ellipse cx="104" cy="113" rx="20" ry="14" fill="${c.belly}" stroke="none"/>
+      ${leg(98, 116, 20, 34, c.body)}
+      <ellipse cx="124" cy="82" rx="15" ry="22" fill="${c.body}"/>
+      <ellipse cx="146" cy="68" rx="26" ry="20" fill="${c.body}"/>
+      <ellipse cx="168" cy="76" rx="11" ry="9" fill="${c.body}"/>
+      <path d="M122 60 Q126 24 152 26 Q176 30 172 58 Z" fill="${c.accent}"/>
+      ${[[122, 64], [128, 54], [172, 62]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff3d6"/>`)
+        .join('')}
+      ${eye(150, 66, 6)}
+      ${smile('M158 81 Q166 84 174 79')}
+      ${blush(144, 78)}
+      <path d="M118 98 q11 4 10 13" fill="none" stroke="${c.line}" stroke-width="6" stroke-linecap="round"/>`,
+  },
 };
 
 /** Public, read-only facts about each species (name, diet, roar size). */
