@@ -89,7 +89,8 @@ export const boop = () => tone({ from: 330, to: 220, dur: 0.25, vol: 0.18 });
  * wobble and a breath of noise, through a low-pass filter so it rumbles
  * rather than screeches. `size` > 1 is deeper (big dinos), < 1 is squeakier.
  */
-export function roar(size = 1) {
+export function roar(size = 1, meowInstead = false) {
+  if (meowInstead) return meow(size);
   const a = audio();
   if (!a) return;
   const t = a.currentTime;
@@ -120,4 +121,35 @@ export function roar(size = 1) {
     n.stop(t + dur + 0.05);
   }
   noise({ dur, vol: 0.12, freq: 500, q: 0.7 });
+}
+
+/**
+ * A big "mee-OW" for the cat-dinos: pitch rises then falls while a band-pass
+ * filter sweeps up and back down, which is roughly how the mouth shapes
+ * "ee" to "ow". A soft growl underneath keeps it a little bit dinosaur.
+ */
+function meow(size = 1) {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime;
+  const base = 480 / size;
+  const dur = 0.75;
+
+  const o = a.createOscillator();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(base, t);
+  o.frequency.linearRampToValueAtTime(base * 1.5, t + 0.22);
+  o.frequency.exponentialRampToValueAtTime(base * 0.8, t + dur);
+
+  const f = a.createBiquadFilter();
+  f.type = 'bandpass';
+  f.Q.value = 3;
+  f.frequency.setValueAtTime(900, t);
+  f.frequency.linearRampToValueAtTime(2000, t + 0.25);
+  f.frequency.linearRampToValueAtTime(800, t + dur);
+
+  o.connect(f).connect(envelope(a, t, 0.5, dur));
+  o.start(t);
+  o.stop(t + dur + 0.05);
+  tone({ type: 'sawtooth', from: 110 / size, to: 80 / size, dur: 0.6, vol: 0.06, delay: 0.1 });
 }

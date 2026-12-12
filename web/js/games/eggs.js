@@ -26,7 +26,7 @@ export function eggs({ root, level, later, onWin }) {
       if (open) {
         // Already hatched: tapping again is still rewarding.
         replay(slot.querySelector('.hatch'), 'bounce');
-        sound.roar(dino.size);
+        sound.roar(dino.size, dino.meow);
         later(() => speak(dino.name), 700);
         return;
       }
@@ -42,7 +42,7 @@ export function eggs({ root, level, later, onWin }) {
       slot.classList.add('hatched');
       slot.setAttribute('aria-label', dino.name);
       slot.innerHTML = `<div class="hatch">${dinoSVG(id)}</div><div class="shell">${shellSVG(colour)}</div>`;
-      later(() => sound.roar(dino.size), 200);
+      later(() => sound.roar(dino.size, dino.meow), 200);
       later(() => speak(dino.name), 1000);
       if (hatched === ids.length) {
         later(() => {

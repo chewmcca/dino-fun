@@ -318,7 +318,7 @@ button:focus-visible { outline: 5px solid #42a5f5; outline-offset: 4px; }
    fill the screen (tall, thin cards), size the grid's width so all rows fit
    the available height: width <= height * (cols * 1.25 / rows). */
 .sticker-grid {
-  --cols: 5; /* 10 dinos: two neat rows */
+  --cols: 6; /* 12 dinos: two neat rows */
   --rows: 2;
   width: min(100%, 1100px, (100dvh - 130px) * var(--cols) * 1.25 / var(--rows));
   margin: auto 0;
@@ -348,7 +348,7 @@ button:focus-visible { outline: 5px solid #42a5f5; outline-offset: 4px; }
   font-weight: 800;
 }
 @media (max-aspect-ratio: 1/1) {
-  .sticker-grid { --cols: 2; --rows: 5; }
+  .sticker-grid { --cols: 3; --rows: 4; }
 }
 
 /* ---------- Prize overlay ---------- */

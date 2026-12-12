@@ -245,11 +245,71 @@ const SPECIES = {
       ${blush(144, 78)}
       <path d="M118 98 q11 4 10 13" fill="none" stroke="${c.line}" stroke-width="6" stroke-linecap="round"/>`,
   },
+
+  // The family cats, dino-fied: a cat head, ears and whiskers on a dino body
+  // with back spikes and a long tail held up high, like in their photos.
+  pipo: {
+    name: 'Piposaurus',
+    diet: 'meat',
+    size: 1.0,
+    meow: true,
+    c: { body: '#44464f', belly: '#ffffff', line: '#1c1d22', accent: '#9aa0ab', eye: '#f2c230', whisker: '#e3e6ec', ear: '#f4a7b9' },
+    draw: (c) => catDino(c, ''),
+  },
+
+  milo: {
+    name: 'Milosaurus',
+    diet: 'meat',
+    size: 1.1,
+    meow: true,
+    c: { body: '#e9a35f', belly: '#fff6ea', line: '#a8622a', accent: '#c46a24', eye: '#bccf52', whisker: '#7a4a22', ear: '#f7b6a8' },
+    draw: (c) => {
+      // Ginger tabby stripes on the head, back and tail.
+      const stripes = `
+        <path d="M144 48 l2 9 M152 46 v10 M160 48 l-2 9" stroke="${c.accent}" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <path d="M76 86 q4 10 0 18 M94 82 q4 10 0 20 M112 84 q4 10 0 18" stroke="${c.accent}" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M30 104 l10 -6 M22 88 l11 -2 M20 72 l11 2" stroke="${c.accent}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+      return catDino(c, stripes);
+    },
+  },
 };
+
+/** Shared body for the cat-dinos; `extra` is drawn over the body (markings). */
+function catDino(c, extra) {
+  const catEye = (x, y) =>
+    `<circle cx="${x}" cy="${y}" r="7.5" fill="${c.eye}" stroke="${c.line}" stroke-width="2"/>` +
+    `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="5.5" fill="#1a1a1a" stroke="none"/>` +
+    `<circle cx="${x + 2.5}" cy="${y - 3}" r="1.8" fill="#fff" stroke="none"/>`;
+  const paw = (x) => `<ellipse cx="${x}" cy="148" rx="12" ry="6" fill="#fff"/>`;
+  return `
+    <path d="M62 112 Q22 112 16 66" fill="none" stroke="${c.line}" stroke-width="24" stroke-linecap="round"/>
+    <path d="M62 112 Q22 112 16 66" fill="none" stroke="${c.body}" stroke-width="18" stroke-linecap="round"/>
+    ${[[56, 91], [74, 82], [92, 80], [110, 82], [126, 89]]
+      .map(([x, y]) => `<path d="M${x - 10} ${y + 8} L${x} ${y - 20} L${x + 10} ${y + 8} Z" fill="${c.accent}"/>`)
+      .join('')}
+    ${leg(64, 118, 20, 30, c.line)}${leg(112, 118, 20, 30, c.line)}
+    ${paw(74)}${paw(122)}
+    <ellipse cx="92" cy="108" rx="46" ry="28" fill="${c.body}"/>
+    ${leg(50, 120, 22, 28, c.body)}${leg(100, 120, 22, 28, c.body)}
+    ${paw(61)}${paw(111)}
+    <path d="M124 62 L130 28 L148 46 Z" fill="${c.body}"/>
+    <path d="M154 46 L176 30 L178 62 Z" fill="${c.body}"/>
+    <path d="M130 55 L132 37 L142 48 Z" fill="${c.ear}" stroke="none"/>
+    <path d="M159 48 L172 37 L173 56 Z" fill="${c.ear}" stroke="none"/>
+    <ellipse cx="146" cy="108" rx="17" ry="12" fill="${c.belly}"/>
+    <circle cx="150" cy="74" r="30" fill="${c.body}"/>
+    ${extra}
+    <ellipse cx="155" cy="90" rx="14" ry="9" fill="${c.belly}" stroke="none"/>
+    ${catEye(140, 72)}${catEye(166, 72)}
+    <path d="M151 83 L159 83 L155 88 Z" fill="#f48fb1" stroke="none"/>
+    <path d="M149 91 q3 4 6 0 q3 4 6 0" fill="none" stroke="#3a2a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M144 88 L118 84 M144 92 L120 96 M166 88 L194 84 M166 92 L192 96" stroke="${c.whisker}" stroke-width="2" stroke-linecap="round"/>
+    ${blush(134, 86)}${blush(174, 86)}`;
+}
 
 /** Public, read-only facts about each species (name, diet, roar size). */
 export const DINOS = Object.fromEntries(
-  Object.entries(SPECIES).map(([id, s]) => [id, { id, name: s.name, diet: s.diet, size: s.size }]),
+  Object.entries(SPECIES).map(([id, s]) => [id, { id, name: s.name, diet: s.diet, size: s.size, meow: !!s.meow }]),
 );
 export const DINO_IDS = Object.keys(SPECIES);
 

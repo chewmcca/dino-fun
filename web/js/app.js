@@ -254,7 +254,7 @@ function showStickers() {
     btn.addEventListener('click', () => {
       if (count) {
         replay(btn, 'bounce');
-        sound.roar(DINOS[id].size);
+        sound.roar(DINOS[id].size, DINOS[id].meow);
         setTimeout(() => speak(DINOS[id].name), 700);
       } else {
         replay(btn, 'wobble');

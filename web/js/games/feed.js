@@ -129,7 +129,7 @@ export function feed({ root, level, later, onWin }) {
     fed++;
     if (fed === goal) {
       done = true;
-      later(() => sound.roar(dino.size), 400);
+      later(() => sound.roar(dino.size, dino.meow), 400);
       later(() => speak("Yum! I'm full! Thank you!"), 1300);
       later(() => {
         confetti();
