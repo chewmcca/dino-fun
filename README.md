@@ -35,7 +35,7 @@ rust-analyzer; then `cargo run`.
 ## The games
 
 | Game | Easy | Harder |
-|------|------|--------|
+| ---- | ---- | ------ |
 | **Egg Hatch**: tap eggs, a dino pops out and roars | 3 eggs, 1 tap each | 6 eggs, 3 taps each |
 | **Feed the Dino**: drag or tap food to the hungry dino | any food is yummy | plant-eaters want leaves, meat-eaters want meat |
 | **Find the Dino**: "Find the Triceratops!" | 2 choices, right one glows after a miss | 4 choices, name also written |

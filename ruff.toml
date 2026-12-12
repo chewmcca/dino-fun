@@ -1,0 +1,6 @@
+target-version = "py312"
+line-length = 88
+
+[lint]
+# Pyflakes, pycodestyle, isort, pyupgrade, bugbear, simplify
+select = ["F", "E", "W", "I", "UP", "B", "SIM"]

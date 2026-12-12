@@ -1,0 +1,41 @@
+name: Rust
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same toolchain as `nix develop` locally, pinned by flake.lock.
+      # Everything in the dev shell is stock nixpkgs, so it comes prebuilt
+      # from cache.nixos.org.
+      - uses: cachix/install-nix-action@v31
+
+      # Export the dev shell's environment to every later step, so plain
+      # `cargo ...` uses the Nix toolchain.
+      - uses: nicknovitski/nix-develop@v1
+
+      # Compiled crates live in ~/.cargo and target/, not the Nix store.
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format check
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --locked
+
+      # The flake's package (what `nix run` builds) must keep building too.
+      - name: Nix build
+        run: nix build --print-build-logs
