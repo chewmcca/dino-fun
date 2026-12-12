@@ -7,6 +7,7 @@ import { eggs } from './games/eggs.js';
 import { feed } from './games/feed.js';
 import { find } from './games/find.js';
 import { match } from './games/match.js';
+import { colour } from './games/colour.js';
 
 const GAMES = {
   eggs: { title: 'Egg Hatch', say: 'Egg hatch!', start: eggs, icon: () => art(eggSVG(1)) },
@@ -22,6 +23,12 @@ const GAMES = {
     say: 'Dino match!',
     start: match,
     icon: () => el('div', { class: 'art icon-pair' }, [art(footprintSVG(), 'mini-card'), art(dinoSVG('stego'), 'mini-card front')]),
+  },
+  colour: {
+    title: 'Colouring',
+    say: 'Colouring!',
+    start: colour,
+    icon: () => el('div', { class: 'art emoji-art' }, '🎨'),
   },
 };
 

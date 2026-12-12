@@ -1,17 +1,21 @@
 // Original cartoon art, drawn as inline SVG from simple shapes so it scales
 // to any screen and needs no image files. Every dino faces right in a
 // 200x160 box with its feet near the bottom.
+//
+// Face details (eyes, mouths, teeth, nostrils, whiskers, blush) carry
+// class="fx". The colouring game keeps those as they are and turns every
+// other shape into a white region a child can fill in.
 
 const eye = (x, y, r = 7) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="none"/>` +
+  `<g class="fx"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="none"/>` +
   `<circle cx="${x + 1.5}" cy="${y + 1}" r="${r * 0.55}" fill="#2b211b" stroke="none"/>` +
-  `<circle cx="${x + 3}" cy="${y - 1.5}" r="${r * 0.2}" fill="#fff" stroke="none"/>`;
+  `<circle cx="${x + 3}" cy="${y - 1.5}" r="${r * 0.2}" fill="#fff" stroke="none"/></g>`;
 
 const blush = (x, y) =>
-  `<ellipse cx="${x}" cy="${y}" rx="6" ry="3.5" fill="#ff8fa3" opacity=".6" stroke="none"/>`;
+  `<ellipse class="fx" cx="${x}" cy="${y}" rx="6" ry="3.5" fill="#ff8fa3" opacity=".6" stroke="none"/>`;
 
 const smile = (d) =>
-  `<path d="${d}" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/>`;
+  `<path class="fx" d="${d}" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/>`;
 
 const leg = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${fill}"/>`;
 
@@ -29,12 +33,12 @@ const SPECIES = {
       ${leg(96, 118, 22, 32, c.body)}
       <ellipse cx="122" cy="82" rx="20" ry="26" fill="${c.body}"/>
       <rect x="108" y="28" width="84" height="50" rx="24" fill="${c.body}"/>
-      <polygon points="150,65 154,73 158,66" fill="#fff" stroke="none"/>
-      <polygon points="162,66 166,74 170,65" fill="#fff" stroke="none"/>
-      <polygon points="174,63 178,71 182,62" fill="#fff" stroke="none"/>
+      <polygon class="fx" points="150,65 154,73 158,66" fill="#fff" stroke="none"/>
+      <polygon class="fx" points="162,66 166,74 170,65" fill="#fff" stroke="none"/>
+      <polygon class="fx" points="174,63 178,71 182,62" fill="#fff" stroke="none"/>
       ${smile('M138 64 Q162 70 186 60')}
       ${eye(146, 46, 8)}
-      <circle cx="182" cy="40" r="2.5" fill="${c.line}" stroke="none"/>
+      <circle class="fx" cx="182" cy="40" r="2.5" fill="${c.line}" stroke="none"/>
       ${blush(160, 56)}
       <path d="M126 102 q14 2 15 13" fill="none" stroke="${c.line}" stroke-width="7" stroke-linecap="round"/>`,
   },
@@ -212,12 +216,12 @@ const SPECIES = {
       <ellipse cx="128" cy="88" rx="16" ry="22" fill="${c.body}"/>
       <rect x="124" y="62" width="72" height="28" rx="14" fill="${c.body}"/>
       <ellipse cx="140" cy="68" rx="18" ry="14" fill="${c.body}"/>
-      <polygon points="156,86 159,93 162,87" fill="#fff" stroke="none"/>
-      <polygon points="168,87 171,94 174,87" fill="#fff" stroke="none"/>
-      <polygon points="180,86 183,93 186,86" fill="#fff" stroke="none"/>
+      <polygon class="fx" points="156,86 159,93 162,87" fill="#fff" stroke="none"/>
+      <polygon class="fx" points="168,87 171,94 174,87" fill="#fff" stroke="none"/>
+      <polygon class="fx" points="180,86 183,93 186,86" fill="#fff" stroke="none"/>
       ${smile('M148 84 Q170 89 192 82')}
       ${eye(142, 64, 7)}
-      <circle cx="189" cy="70" r="2.5" fill="${c.line}" stroke="none"/>
+      <circle class="fx" cx="189" cy="70" r="2.5" fill="${c.line}" stroke="none"/>
       ${blush(152, 78)}
       <path d="M122 102 q14 2 15 13" fill="none" stroke="${c.line}" stroke-width="7" stroke-linecap="round"/>`,
   },
@@ -277,9 +281,9 @@ const SPECIES = {
 /** Shared body for the cat-dinos; `extra` is drawn over the body (markings). */
 function catDino(c, extra) {
   const catEye = (x, y) =>
-    `<circle cx="${x}" cy="${y}" r="7.5" fill="${c.eye}" stroke="${c.line}" stroke-width="2"/>` +
+    `<g class="fx"><circle cx="${x}" cy="${y}" r="7.5" fill="${c.eye}" stroke="${c.line}" stroke-width="2"/>` +
     `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="5.5" fill="#1a1a1a" stroke="none"/>` +
-    `<circle cx="${x + 2.5}" cy="${y - 3}" r="1.8" fill="#fff" stroke="none"/>`;
+    `<circle cx="${x + 2.5}" cy="${y - 3}" r="1.8" fill="#fff" stroke="none"/></g>`;
   const paw = (x) => `<ellipse cx="${x}" cy="148" rx="12" ry="6" fill="#fff"/>`;
   return `
     <path d="M62 112 Q22 112 16 66" fill="none" stroke="${c.line}" stroke-width="24" stroke-linecap="round"/>
@@ -301,15 +305,18 @@ function catDino(c, extra) {
     ${extra}
     <ellipse cx="155" cy="90" rx="14" ry="9" fill="${c.belly}" stroke="none"/>
     ${catEye(140, 72)}${catEye(166, 72)}
-    <path d="M151 83 L159 83 L155 88 Z" fill="#f48fb1" stroke="none"/>
-    <path d="M149 91 q3 4 6 0 q3 4 6 0" fill="none" stroke="#3a2a1a" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M144 88 L118 84 M144 92 L120 96 M166 88 L194 84 M166 92 L192 96" stroke="${c.whisker}" stroke-width="2" stroke-linecap="round"/>
+    <path class="fx" d="M151 83 L159 83 L155 88 Z" fill="#f48fb1" stroke="none"/>
+    <path class="fx" d="M149 91 q3 4 6 0 q3 4 6 0" fill="none" stroke="#3a2a1a" stroke-width="2.5" stroke-linecap="round"/>
+    <path class="fx" d="M144 88 L118 84 M144 92 L120 96 M166 88 L194 84 M166 92 L192 96" stroke="${c.whisker}" stroke-width="2" stroke-linecap="round"/>
     ${blush(134, 86)}${blush(174, 86)}`;
 }
 
 /** Public, read-only facts about each species (name, diet, roar size). */
 export const DINOS = Object.fromEntries(
-  Object.entries(SPECIES).map(([id, s]) => [id, { id, name: s.name, diet: s.diet, size: s.size, meow: !!s.meow }]),
+  Object.entries(SPECIES).map(([id, s]) => [
+    id,
+    { id, name: s.name, diet: s.diet, size: s.size, meow: !!s.meow, line: s.c.line },
+  ]),
 );
 export const DINO_IDS = Object.keys(SPECIES);
 

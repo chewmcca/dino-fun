@@ -40,6 +40,7 @@ rust-analyzer; then `cargo run`.
 | **Feed the Dino**: drag or tap food to the hungry dino | any food is yummy | plant-eaters want leaves, meat-eaters want meat |
 | **Find the Dino**: "Find the Triceratops!" | 2 choices, right one glows after a miss | 4 choices, name also written |
 | **Dino Match**: memory pairs | 3 pairs | 6 pairs |
+| **Colouring**: pick a dino, tap a colour, tap a part to fill it | same | same |
 
 Finishing a game wins a dino sticker (new ones first). The sticker book shows
 the collection; tap a sticker to hear it roar and say its name.

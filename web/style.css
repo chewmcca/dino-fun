@@ -304,6 +304,51 @@ button:focus-visible { outline: 5px solid #42a5f5; outline-offset: 4px; }
 .face.front { background: var(--card); transform: rotateY(180deg); }
 .card.matched .face.front { box-shadow: 0 0 0 6px var(--sun), var(--shadow); }
 
+/* Colouring */
+.tile-colour { background: #fce4ec; }
+.colour-stage { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
+.colour-dino {
+  width: min(92vw, (100dvh - 250px) * 1.25, 900px);
+  aspect-ratio: 200 / 160;
+  padding: 2%;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.colour-dino svg { width: 100%; height: 100%; display: block; }
+.colour-dino [data-region] { cursor: pointer; transition: fill 0.15s, stroke 0.15s; }
+.colour-dino .fx { pointer-events: none; } /* taps on an eye colour the head */
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.swatch {
+  width: clamp(40px, 8vmin, 64px);
+  height: clamp(40px, 8vmin, 64px);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+}
+.swatch.white { border-color: #ddd; }
+.swatch.on { transform: scale(1.2); box-shadow: 0 0 0 4px var(--ink), 0 4px 0 rgba(0, 0, 0, 0.15); }
+.done-btn {
+  width: clamp(52px, 10vmin, 76px);
+  height: clamp(52px, 10vmin, 76px);
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 5px 0 #2e7d32;
+  color: #fff;
+  font-size: clamp(28px, 5vmin, 40px);
+  font-weight: 800;
+}
+
 /* ---------- Sticker book ---------- */
 
 .sticker-progress {
