@@ -109,15 +109,12 @@ function gritCurve(amount) {
 }
 
 /**
- * A dinosaur roar. What makes it a roar rather than a "boing":
- * - a rough source: two slightly detuned buzzy tones plus breath noise,
- *   instead of one clean tone;
- * - a growl: fast, uneven throbbing in loudness (a rumbling throat),
- *   rather than a smooth wobble in pitch;
+ * Synthesises an authentic dinosaur roar:
+ * - two slightly detuned sawtooths plus breath noise as the voice;
+ * - a growl: fast, uneven throbbing in loudness, like a rumbling throat;
  * - grit from soft distortion;
- * - a steady "aaarrr" vowel from two broad band-pass filters, with no
- *   resonant filter sweep (that sweep was what sounded springy);
- * - pitch that only sags a little, and a swell-hold-fade loudness shape.
+ * - a steady "aaarrr" vowel from two broad band-pass filters;
+ * - pitch that sags a little, and a swell-hold-fade loudness shape.
  *
  * Takes the context and destination so it can also be rendered offline.
  */
