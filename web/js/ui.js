@@ -1,5 +1,7 @@
 // Small DOM and randomness helpers shared by every screen.
 
+import { setDucked } from './music.js';
+
 /** el('button', {class: 'x', onclick: fn, html: '<svg…>'}, [child, 'text']) */
 export function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
@@ -62,6 +64,9 @@ export function speak(text) {
   if (voice) u.voice = voice;
   u.rate = 0.9;
   u.pitch = 1.15;
+  // Dip the background music so the words are easy to hear.
+  u.onstart = () => setDucked(true);
+  u.onend = u.onerror = () => setDucked(false);
   speechSynthesis.speak(u);
 }
 

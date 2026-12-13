@@ -25,6 +25,12 @@ function audio() {
 
 export const unlock = audio;
 
+/** Shared audio graph for music.js: context, master volume and noise buffer. */
+export function output() {
+  const a = audio();
+  return a ? { ctx: a, master, noiseBuffer } : null;
+}
+
 /** Attack/decay envelope on a new gain node. */
 function envelope(a, t, peak, dur) {
   const g = a.createGain();
