@@ -72,8 +72,8 @@ export const FACTS = {
   ],
   // The family cats.
   pipo: [
-    'Piposaurus is really Pipo the cat!',
-    'Pipo has white socks on all four paws.',
+    'Piposaurus is really Pippy the cat!',
+    'Pippy has white socks on all four paws.',
     'Cats can sleep for sixteen hours a day!',
     'Cats use their whiskers to feel their way in the dark.',
   ],
