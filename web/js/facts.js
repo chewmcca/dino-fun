@@ -1,8 +1,7 @@
 // One-line facts the voice reads out when a sticker is won, picked at random
 // so repeat wins hear something new. Short sentences for little ears.
 //
-// Kept apart from art.js and keyed by dino id, so facts can be added for a
-// dino before its drawing lands (and a dino without facts just skips this).
+// Keyed by dino id. A dino with no entry gets the announcement without a fact.
 
 export const FACTS = {
   trex: [
