@@ -409,11 +409,11 @@ function catDino(c, extra) {
     ${blush(134, 86)}${blush(174, 86)}`;
 }
 
-/** Public, read-only facts about each species (name, diet, roar size). */
+/** Public, read-only facts about each species (name, diet, roar size, colours). */
 export const DINOS = Object.fromEntries(
   Object.entries(SPECIES).map(([id, s]) => [
     id,
-    { id, name: s.name, diet: s.diet, size: s.size, meow: !!s.meow, line: s.c.line },
+    { id, name: s.name, diet: s.diet, size: s.size, meow: !!s.meow, line: s.c.line, body: s.c.body },
   ]),
 );
 export const DINO_IDS = Object.keys(SPECIES);
@@ -471,12 +471,33 @@ export const meatSVG = () => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.or
 
 export const FOOD_SVG = { plants: leafSVG, meat: meatSVG };
 
-// ---- Card back for the matching game: a three-toed footprint ----
+// ---- A three-toed footprint (card backs, Mystery Dino footsteps) ----
 
-export const footprintSVG = () => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <g fill="#fff" opacity=".85">
+export const footprintSVG = (fill = '#fff') => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="${fill}" opacity=".85">
     <ellipse cx="50" cy="66" rx="18" ry="16"/>
     <ellipse cx="28" cy="38" rx="7" ry="15" transform="rotate(-25 28 38)"/>
     <ellipse cx="50" cy="28" rx="7" ry="16"/>
     <ellipse cx="72" cy="38" rx="7" ry="15" transform="rotate(25 72 38)"/>
   </g></svg>`;
+
+// ---- Mystery Dino: the bush something hides in, and a paint splash ----
+
+export const bushSVG = () => `<svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#2e7d32" stroke-width="3">
+    <circle cx="58" cy="98" r="44" fill="#66bb6a"/>
+    <circle cx="142" cy="98" r="44" fill="#66bb6a"/>
+    <circle cx="100" cy="66" r="50" fill="#81c784"/>
+    <rect x="18" y="100" width="164" height="52" rx="26" fill="#66bb6a"/>
+  </g>
+  <g fill="#a5d6a7"><circle cx="78" cy="46" r="6"/><circle cx="130" cy="58" r="5"/><circle cx="46" cy="96" r="5"/><circle cx="154" cy="104" r="6"/></g>
+  <g class="bush-eyes">
+    <ellipse cx="86" cy="92" rx="10" ry="12" fill="#fff"/><circle cx="88" cy="95" r="5.5" fill="#222"/>
+    <ellipse cx="116" cy="92" rx="10" ry="12" fill="#fff"/><circle cx="118" cy="95" r="5.5" fill="#222"/>
+  </g></svg>`;
+
+export const splashSVG = (fill) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 8 C62 8 64 24 74 22 C88 20 92 36 84 46 C96 56 90 74 76 72 C74 88 58 94 50 84
+    C40 96 22 88 26 74 C10 76 6 58 18 50 C8 40 14 22 28 26 C30 12 42 8 50 8 Z"
+    fill="${fill}" stroke="rgba(0,0,0,.2)" stroke-width="3"/>
+  <circle cx="90" cy="20" r="5" fill="${fill}"/><circle cx="10" cy="88" r="4" fill="${fill}"/></svg>`;

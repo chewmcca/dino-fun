@@ -41,6 +41,7 @@ rust-analyzer; then `cargo run`.
 | **Find the Dino**: "Find the Triceratops!" | 2 choices, right one glows after a miss | 4 choices, name also written |
 | **Dino Match**: memory pairs | 3 pairs | 6 pairs |
 | **Colouring**: pick a dino, tap a colour, tap a part to fill it | same | same |
+| **Mystery Dino**: tap clues to work out who's hiding in the bush | 3 cards; colour, peek and roar clues; colour fades non-matches | 6 cards; roar, food, stroke and footprint clues; turn cards over to rule them out |
 
 Finishing a game wins a dino sticker (new ones first). The sticker book shows
 the collection; tap a sticker to hear it roar and say its name.

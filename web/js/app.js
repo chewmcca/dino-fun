@@ -1,6 +1,6 @@
 // Screens: pick a player -> menu (games, level, sticker book) -> game -> sticker prize.
 
-import { DINOS, DINO_IDS, dinoSVG, eggSVG, leafSVG, meatSVG, footprintSVG } from './art.js';
+import { DINOS, DINO_IDS, dinoSVG, eggSVG, leafSVG, meatSVG, footprintSVG, bushSVG } from './art.js';
 import { el, art, pick, replay, speak, confetti } from './ui.js';
 import * as sound from './sound.js';
 import * as music from './music.js';
@@ -9,6 +9,7 @@ import { feed } from './games/feed.js';
 import { find } from './games/find.js';
 import { match } from './games/match.js';
 import { colour } from './games/colour.js';
+import { mystery } from './games/mystery.js';
 import { FACTS } from './facts.js';
 
 const GAMES = {
@@ -31,6 +32,12 @@ const GAMES = {
     say: 'Colouring!',
     start: colour,
     icon: () => el('div', { class: 'art emoji-art' }, '🎨'),
+  },
+  mystery: {
+    title: 'Mystery Dino',
+    say: 'Mystery dino!',
+    start: mystery,
+    icon: () => art(bushSVG()),
   },
 };
 
@@ -244,7 +251,8 @@ function showGame(key) {
 /** Award a sticker, preferring one this child doesn't have yet. */
 /** "You got a T-Rex sticker! Did you know? T-Rex had teeth as big as bananas!" */
 function stickerAnnouncement(id) {
-  const got = `You got a ${DINOS[id].name} sticker!`;
+  const name = DINOS[id].name;
+  const got = `You got ${/^[AEIOU]/i.test(name) ? 'an' : 'a'} ${name} sticker!`;
   const facts = FACTS[id];
   return facts?.length ? `${got} Did you know? ${pick(facts)}` : got;
 }
