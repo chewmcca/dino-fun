@@ -250,6 +250,104 @@ const SPECIES = {
       <path d="M118 98 q11 4 10 13" fill="none" stroke="${c.line}" stroke-width="6" stroke-linecap="round"/>`,
   },
 
+  dilo: {
+    name: 'Dilophosaurus',
+    diet: 'meat',
+    size: 0.9,
+    c: { body: '#5c6bc0', belly: '#d9ddf5', line: '#33408a', accent: '#ef5350' },
+    draw: (c) => `
+      <path d="M64 102 Q30 102 4 120 Q34 126 70 118 Z" fill="${c.body}"/>
+      ${leg(72, 110, 18, 38, c.line)}
+      <ellipse cx="94" cy="102" rx="36" ry="24" fill="${c.body}"/>
+      <ellipse cx="104" cy="110" rx="20" ry="13" fill="${c.belly}" stroke="none"/>
+      ${leg(96, 112, 18, 38, c.body)}
+      <ellipse cx="124" cy="80" rx="13" ry="22" fill="${c.body}" transform="rotate(25 124 80)"/>
+      <path d="M124 58 Q130 14 154 50 Z" fill="${c.accent}"/>
+      <path d="M142 54 Q154 10 176 50 Z" fill="${c.accent}"/>
+      <ellipse cx="152" cy="62" rx="30" ry="14" fill="${c.body}"/>
+      ${eye(148, 58, 6)}
+      ${smile('M158 68 Q168 71 178 65')}
+      <circle class="fx" cx="178" cy="58" r="2.2" fill="${c.line}" stroke="none"/>
+      ${blush(140, 68)}
+      <path d="M118 96 q11 4 9 13" fill="none" stroke="${c.line}" stroke-width="6" stroke-linecap="round"/>`,
+  },
+
+  iguano: {
+    name: 'Iguanodon',
+    diet: 'plants',
+    size: 1.15,
+    c: { body: '#90a4ae', belly: '#e3eaee', line: '#546e7a', accent: '#fff3d6' },
+    draw: (c) => `
+      <path d="M48 100 Q20 98 4 84 Q14 112 52 118 Z" fill="${c.body}"/>
+      ${leg(60, 116, 20, 32, c.line)}${leg(108, 118, 18, 30, c.line)}
+      <ellipse cx="86" cy="104" rx="46" ry="28" fill="${c.body}"/>
+      <ellipse cx="92" cy="117" rx="30" ry="9" fill="${c.belly}" stroke="none"/>
+      ${leg(46, 116, 22, 32, c.body)}${leg(94, 118, 20, 30, c.body)}
+      <ellipse cx="128" cy="86" rx="16" ry="21" fill="${c.body}"/>
+      <ellipse cx="152" cy="74" rx="26" ry="15" fill="${c.body}"/>
+      <ellipse cx="174" cy="80" rx="10" ry="8" fill="${c.belly}"/>
+      <path d="M120 98 q10 8 8 20" fill="none" stroke="${c.line}" stroke-width="14" stroke-linecap="round"/>
+      <path d="M120 98 q10 8 8 20" fill="none" stroke="${c.body}" stroke-width="9" stroke-linecap="round"/>
+      <path d="M121 118 L144 94 L133 124 Z" fill="${c.accent}"/>
+      ${eye(150, 68, 6)}
+      ${smile('M160 83 Q166 85 172 81')}
+      ${blush(146, 80)}`,
+  },
+
+  therizino: {
+    name: 'Therizinosaurus',
+    diet: 'plants',
+    size: 1.2,
+    c: { body: '#c08a5b', belly: '#f7e3cc', line: '#7d5432', accent: '#f5deb3' },
+    draw: (c) => `
+      <path d="M58 100 Q30 96 14 82 Q22 110 62 114 Z" fill="${c.body}"/>
+      ${leg(78, 116, 18, 32, c.line)}
+      ${[[64, 86], [76, 76], [92, 72], [108, 76]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${c.accent}"/>`)
+        .join('')}
+      <path d="M112 86 L138 48" fill="none" stroke="${c.line}" stroke-width="20" stroke-linecap="round"/>
+      <path d="M112 86 L138 48" fill="none" stroke="${c.body}" stroke-width="14" stroke-linecap="round"/>
+      <ellipse cx="90" cy="104" rx="34" ry="32" fill="${c.body}"/>
+      <ellipse cx="96" cy="114" rx="22" ry="20" fill="${c.belly}" stroke="none"/>
+      ${leg(94, 118, 20, 30, c.body)}
+      <ellipse cx="148" cy="42" rx="18" ry="11" fill="${c.body}"/>
+      ${eye(150, 38, 5)}
+      ${smile('M154 47 Q159 49 164 45')}
+      ${blush(143, 46)}
+      <path d="M114 92 Q132 96 136 108" fill="none" stroke="${c.line}" stroke-width="14" stroke-linecap="round"/>
+      <path d="M114 92 Q132 96 136 108" fill="none" stroke="${c.body}" stroke-width="9" stroke-linecap="round"/>
+      ${[0, 7, 14]
+        .map((d) => `<path d="M${128 + d} 106 Q${150 + d} 118 ${146 + d} 142 Q${142 + d} 122 ${126 + d} 112 Z" fill="#fff3d6"/>`)
+        .join('')}`,
+  },
+
+  carno: {
+    name: 'Carnotaurus',
+    diet: 'meat',
+    size: 1.2,
+    c: { body: '#b23a48', belly: '#f6cfd4', line: '#6e1f2a', accent: '#ffcc80' },
+    draw: (c) => `
+      <path d="M62 106 Q30 108 6 130 Q38 130 72 126 Z" fill="${c.body}"/>
+      ${leg(66, 116, 22, 34, c.line)}
+      <ellipse cx="92" cy="104" rx="40" ry="28" fill="${c.body}"/>
+      ${[[70, 86], [86, 80], [102, 80], [118, 86]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${c.accent}" stroke="none"/>`)
+        .join('')}
+      <ellipse cx="104" cy="112" rx="24" ry="16" fill="${c.belly}" stroke="none"/>
+      ${leg(96, 118, 22, 32, c.body)}
+      <ellipse cx="122" cy="82" rx="18" ry="24" fill="${c.body}"/>
+      <rect x="110" y="40" width="70" height="42" rx="20" fill="${c.body}"/>
+      <polygon points="124,46 112,22 136,42" fill="#fff3d6"/>
+      <polygon points="146,44 152,20 160,44" fill="#fff3d6"/>
+      <polygon class="fx" points="146,74 149,81 152,75" fill="#fff" stroke="none"/>
+      <polygon class="fx" points="158,75 161,82 164,75" fill="#fff" stroke="none"/>
+      ${smile('M134 72 Q154 78 176 70')}
+      ${eye(142, 56, 7)}
+      <circle class="fx" cx="174" cy="52" r="2.5" fill="${c.line}" stroke="none"/>
+      ${blush(156, 64)}
+      <path d="M124 102 q6 1 7 7" fill="none" stroke="${c.line}" stroke-width="6" stroke-linecap="round"/>`,
+  },
+
   // The family cats, dino-fied: a cat head, ears and whiskers on a dino body
   // with back spikes and a long tail held up high, like in their photos.
   pipo: {
