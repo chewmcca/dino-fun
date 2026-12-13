@@ -3,6 +3,7 @@
 import { DINOS, DINO_IDS, dinoSVG, eggSVG, leafSVG, meatSVG, footprintSVG } from './art.js';
 import { el, art, pick, replay, speak, confetti } from './ui.js';
 import * as sound from './sound.js';
+import * as music from './music.js';
 import { eggs } from './games/eggs.js';
 import { feed } from './games/feed.js';
 import { find } from './games/find.js';
@@ -39,8 +40,16 @@ const app = document.getElementById('app');
 const state = { profiles: [], current: null };
 let cleanup = null;
 
-// Audio may only start after a user gesture; unlock it on the very first tap.
-document.addEventListener('pointerdown', () => sound.unlock(), { once: true });
+// Audio may only start after a user gesture; unlock it (and start the
+// background music) on the very first tap.
+document.addEventListener(
+  'pointerdown',
+  () => {
+    sound.unlock();
+    music.start();
+  },
+  { once: true },
+);
 
 // ---- API (the game still works if the server can't save, just without persistence) ----
 
@@ -79,6 +88,21 @@ function screen(cls, children) {
 const roundButton = (label, content, onclick) =>
   el('button', { class: 'round-btn', 'aria-label': label, onclick }, content);
 
+/** Music on/off. Only on the picker and menu, away from little fingers mid-game. */
+function musicButton(extraClass = '') {
+  const label = () => (music.isOn() ? 'Music off' : 'Music on');
+  const btn = roundButton(label(), music.isOn() ? '🎵' : '🔇', () => {
+    const on = music.toggle();
+    btn.textContent = on ? '🎵' : '🔇';
+    btn.setAttribute('aria-label', label());
+    btn.classList.toggle('muted', !on);
+  });
+  btn.classList.add('music-btn');
+  if (extraClass) btn.classList.add(extraClass);
+  btn.classList.toggle('muted', !music.isOn());
+  return btn;
+}
+
 const homeButton = () =>
   roundButton('Home', '🏠', () => {
     sound.pop();
@@ -104,7 +128,11 @@ function showProfiles() {
       [art(dinoSVG(AVATAR[p.id])), el('span', { class: 'badge' }, `⭐ ${stickerTotal(p)}`)],
     ),
   );
-  screen('profiles', [el('h1', { class: 'title' }, 'Dino Fun'), el('div', { class: 'avatar-row' }, buttons)]);
+  screen('profiles', [
+    musicButton('corner'),
+    el('h1', { class: 'title' }, 'Dino Fun'),
+    el('div', { class: 'avatar-row' }, buttons),
+  ]);
 }
 
 // ---- Menu ----
@@ -163,6 +191,7 @@ function showMenu() {
         levelButton('easy', eggSVG(0), 'Little dino (easy)', 'Little dino!'),
         levelButton('hard', dinoSVG('trex'), 'Big dino (harder)', 'Big dino!'),
       ]),
+      musicButton(),
     ]),
     el('div', { class: 'tiles' }, tiles),
   ]);

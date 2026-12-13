@@ -29,6 +29,7 @@ pub const ASSETS: &[Asset] = assets! {
     "js/app.js" => JS,
     "js/art.js" => JS,
     "js/sound.js" => JS,
+    "js/music.js" => JS,
     "js/ui.js" => JS,
     "js/games/eggs.js" => JS,
     "js/games/feed.js" => JS,
