@@ -90,43 +90,117 @@ export const chime = () => notes([523.25, 659.25, 783.99], 0.09, 0.35, 0.22);
 export const yay = () => notes([523.25, 659.25, 783.99, 1046.5], 0.12, 0.45, 0.22);
 export const boop = () => tone({ from: 330, to: 220, dur: 0.25, vol: 0.18 });
 
-/**
- * A friendly cartoon roar: a sawtooth that swells then falls, with a fast
- * wobble and a breath of noise, through a low-pass filter so it rumbles
- * rather than screeches. `size` > 1 is deeper (big dinos), < 1 is squeakier.
- */
+/** `size` > 1 is deeper and longer (big dinos), < 1 higher and snappier. */
 export function roar(size = 1, meowInstead = false) {
   if (meowInstead) return meow(size);
   const a = audio();
-  if (!a) return;
-  const t = a.currentTime;
-  const base = 130 / size;
-  const dur = 0.6 + 0.3 * size;
+  if (a) roarInto(a, master, noiseBuffer, a.currentTime, size);
+}
 
-  const o = a.createOscillator();
-  o.type = 'sawtooth';
-  o.frequency.setValueAtTime(base * 1.5, t);
-  o.frequency.linearRampToValueAtTime(base * 2.1, t + 0.15);
-  o.frequency.exponentialRampToValueAtTime(base * 0.75, t + dur);
+/** Soft-clipping curve: rounds off the peaks for a gritty, throaty edge. */
+function gritCurve(amount) {
+  const n = 1024;
+  const curve = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = (i / (n - 1)) * 2 - 1;
+    curve[i] = ((1 + amount) * x) / (1 + amount * Math.abs(x));
+  }
+  return curve;
+}
 
-  const lfo = a.createOscillator();
-  lfo.frequency.value = 26;
-  const lfoDepth = a.createGain();
-  lfoDepth.gain.value = base * 0.2;
-  lfo.connect(lfoDepth).connect(o.frequency);
+/**
+ * A dinosaur roar. What makes it a roar rather than a "boing":
+ * - a rough source: two slightly detuned buzzy tones plus breath noise,
+ *   instead of one clean tone;
+ * - a growl: fast, uneven throbbing in loudness (a rumbling throat),
+ *   rather than a smooth wobble in pitch;
+ * - grit from soft distortion;
+ * - a steady "aaarrr" vowel from two broad band-pass filters, with no
+ *   resonant filter sweep (that sweep was what sounded springy);
+ * - pitch that only sags a little, and a swell-hold-fade loudness shape.
+ *
+ * Takes the context and destination so it can also be rendered offline.
+ */
+export function roarInto(a, dest, noiseBuf, t, size = 1) {
+  const dur = 0.8 + 0.45 * size;
+  const f0 = 85 / size; // fundamental: low and rumbly
+  const shift = 1 / Math.sqrt(size); // bigger animal, lower vowel
+  const sources = [];
 
-  const f = a.createBiquadFilter();
-  f.type = 'lowpass';
-  f.Q.value = 5;
-  f.frequency.setValueAtTime(1100, t);
-  f.frequency.linearRampToValueAtTime(450, t + dur);
+  // Loudness shape: quick swell, hold, then fade out.
+  const out = a.createGain();
+  out.gain.setValueAtTime(0.0001, t);
+  out.gain.exponentialRampToValueAtTime(0.5, t + 0.12);
+  out.gain.setValueAtTime(0.5, t + dur * 0.55);
+  out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  out.connect(dest);
 
-  o.connect(f).connect(envelope(a, t, 0.35, dur));
-  for (const n of [o, lfo]) {
+  // Gentle low-pass so the distortion doesn't fizz.
+  const lowpass = a.createBiquadFilter();
+  lowpass.type = 'lowpass';
+  lowpass.frequency.value = 2400 * shift;
+  lowpass.Q.value = 0.5;
+  lowpass.connect(out);
+
+  // Grit, then the "aah" vowel: two broad formants mixed together.
+  const grit = a.createWaveShaper();
+  grit.curve = gritCurve(12);
+  for (const [freq, q, level] of [
+    [520, 1.1, 1.0],
+    [1150, 1.6, 0.55],
+  ]) {
+    const bp = a.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = freq * shift;
+    bp.Q.value = q;
+    const g = a.createGain();
+    g.gain.value = level;
+    grit.connect(bp).connect(g).connect(lowpass);
+  }
+
+  // Growl: loudness throbbing about 30 times a second, at two slightly
+  // different rates that beat against each other so it's uneven.
+  const growl = a.createGain();
+  growl.gain.value = 0.55;
+  growl.connect(grit);
+  for (const [rate, depth] of [
+    [31, 0.3],
+    [23, 0.2],
+  ]) {
+    const lfo = a.createOscillator();
+    lfo.frequency.value = rate * shift;
+    const d = a.createGain();
+    d.gain.value = depth;
+    lfo.connect(d).connect(growl.gain);
+    sources.push(lfo);
+  }
+
+  // Voice: two detuned sawtooths whose pitch sags a little over the roar.
+  for (const detune of [1, 1.013]) {
+    const o = a.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(f0 * 1.08 * detune, t);
+    o.frequency.linearRampToValueAtTime(f0 * 1.12 * detune, t + 0.2);
+    o.frequency.linearRampToValueAtTime(f0 * 0.85 * detune, t + dur);
+    const g = a.createGain();
+    g.gain.value = 0.5;
+    o.connect(g).connect(growl);
+    sources.push(o);
+  }
+
+  // Breath: looping noise mixed in with the tones.
+  const breath = a.createBufferSource();
+  breath.buffer = noiseBuf;
+  breath.loop = true;
+  const breathLevel = a.createGain();
+  breathLevel.gain.value = 0.35;
+  breath.connect(breathLevel).connect(growl);
+  sources.push(breath);
+
+  for (const n of sources) {
     n.start(t);
     n.stop(t + dur + 0.05);
   }
-  noise({ dur, vol: 0.12, freq: 500, q: 0.7 });
 }
 
 /**
