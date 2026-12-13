@@ -90,6 +90,49 @@ export const chime = () => notes([523.25, 659.25, 783.99], 0.09, 0.35, 0.22);
 export const yay = () => notes([523.25, 659.25, 783.99, 1046.5], 0.12, 0.45, 0.22);
 export const boop = () => tone({ from: 330, to: 220, dur: 0.25, vol: 0.18 });
 
+/** A heavy footstep: a low thud that drops in pitch, with a little scuff. */
+export function stomp(delay = 0) {
+  tone({ from: 120, to: 40, dur: 0.22, vol: 0.55, delay });
+  noise({ dur: 0.08, vol: 0.2, freq: 220, delay });
+}
+
+/** Three whooshing wing flaps. */
+export function flap() {
+  for (const d of [0, 0.28, 0.56]) noise({ dur: 0.16, vol: 0.35, freq: 900, q: 0.6, delay: d });
+}
+
+/** A short grumpy snort: a puff of breath over a low falling grunt. */
+export function snort() {
+  noise({ dur: 0.25, vol: 0.5, freq: 700, q: 0.8 });
+  tone({ type: 'sawtooth', from: 180, to: 90, dur: 0.3, vol: 0.12 });
+}
+
+/** A contented purring rumble: low noise throbbing about 25 times a second. */
+export function purr() {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime;
+  const dur = 1.3;
+  const src = a.createBufferSource();
+  src.buffer = noiseBuffer;
+  src.loop = true;
+  const lowpass = a.createBiquadFilter();
+  lowpass.type = 'lowpass';
+  lowpass.frequency.value = 350;
+  const throb = a.createGain();
+  throb.gain.value = 0.5;
+  const lfo = a.createOscillator();
+  lfo.frequency.value = 25;
+  const depth = a.createGain();
+  depth.gain.value = 0.5;
+  lfo.connect(depth).connect(throb.gain);
+  src.connect(lowpass).connect(throb).connect(envelope(a, t, 0.7, dur));
+  for (const n of [src, lfo]) {
+    n.start(t);
+    n.stop(t + dur + 0.05);
+  }
+}
+
 /** `size` > 1 is deeper and longer (big dinos), < 1 higher and snappier. */
 export function roar(size = 1, meowInstead = false) {
   if (meowInstead) return meow(size);

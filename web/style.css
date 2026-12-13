@@ -149,7 +149,7 @@ button:focus-visible { outline: 5px solid #42a5f5; outline-offset: 4px; }
   min-height: 0;
   width: min(100%, 1100px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr); /* 6 games + stickers */
   grid-auto-rows: 1fr;
   gap: 2.5vmin;
   align-content: center;
@@ -306,6 +306,103 @@ button:focus-visible { outline: 5px solid #42a5f5; outline-offset: 4px; }
 .face.front { background: var(--card); transform: rotateY(180deg); }
 .card.matched .face.front { box-shadow: 0 0 0 6px var(--sun), var(--shadow); }
 
+/* Mystery Dino */
+.tile-mystery { background: #e8f5e9; }
+.board-mystery { justify-content: flex-start; gap: 12px; }
+.mystery-top { display: flex; align-items: center; justify-content: center; gap: 3vmin; }
+.bush { position: relative; flex: none; width: min(34vw, 26dvh * 1.25); aspect-ratio: 200 / 160; }
+.bush svg { width: 100%; height: 100%; display: block; }
+.bush .bush-eyes { animation: blink 4s infinite; transform-origin: 100px 92px; }
+.bush.revealed { animation: hatch 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.puff {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  font-size: clamp(32px, 7vmin, 56px);
+  animation: puff 1.4s ease-out forwards;
+  pointer-events: none;
+}
+.plate { position: absolute; inset: auto 0 -6% 0; display: flex; justify-content: center; gap: 30%; }
+.bite { width: 26%; aspect-ratio: 1; }
+.bite.eaten { animation: eaten 1.2s ease-in forwards; }
+.bite.left { animation: fade 0.3s reverse 0.9s forwards; }
+.mystery-answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 46vw;
+  min-height: 64px;
+}
+.answer-chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+  font-size: clamp(30px, 6vmin, 56px);
+}
+.splash { width: clamp(64px, 12vmin, 110px); aspect-ratio: 1; }
+.splash svg, .print svg { width: 100%; height: 100%; display: block; }
+.peek {
+  width: clamp(80px, 16vmin, 140px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 6px solid var(--sun);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.peek svg { width: 100%; height: 100%; display: block; }
+.track { display: flex; gap: 8px; }
+.print { width: clamp(36px, 7vmin, 56px); aspect-ratio: 1; }
+.print:nth-child(even) { transform: translateY(30%) rotate(10deg); }
+.clue-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.clue-btn {
+  width: clamp(58px, 11vmin, 84px);
+  height: clamp(58px, 11vmin, 84px);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: clamp(26px, 5.5vmin, 44px);
+}
+.clue-btn.used { background: #fff8e1; box-shadow: 0 0 0 4px var(--sun), var(--shadow); }
+.clue-btn.hint { margin-left: 12px; background: #ede7f6; }
+.mystery-cards { flex: 1; min-height: 0; display: grid; gap: 2.5vmin; justify-content: center; align-content: center; }
+.mystery-cards.few { --s: min(28vw, 30dvh); grid-template-columns: repeat(3, var(--s)); }
+.mystery-cards.many { --s: min(27vw, 19dvh); grid-template-columns: repeat(3, var(--s)); }
+.m-card {
+  position: relative;
+  width: var(--s);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: opacity 0.3s, filter 0.3s;
+}
+.m-pick { width: 100%; aspect-ratio: 200 / 160; }
+.m-pick svg { width: 100%; height: 100%; display: block; }
+.chips { display: flex; gap: 3px; min-height: 1.4em; font-size: clamp(13px, 2.6vmin, 22px); white-space: nowrap; }
+.m-card.faded { opacity: 0.3; }
+.m-card.out { opacity: 0.3; filter: grayscale(1); }
+.m-card.right { opacity: 1; filter: none; box-shadow: 0 0 0 8px var(--green), var(--shadow); }
+.m-cross {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ef5350;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+}
+.m-card.out .m-cross { background: var(--green); }
+
 /* Colouring */
 .tile-colour { background: #fce4ec; }
 .colour-stage { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
@@ -361,9 +458,8 @@ button:focus-visible { outline: 5px solid #42a5f5; outline-offset: 4px; }
   font-size: clamp(22px, 4vw, 34px);
   font-weight: 800;
 }
-/* Stickers keep the dino art's 5:4 shape. Rather than stretching rows to
-   fill the screen (tall, thin cards), size the grid's width so all rows fit
-   the available height: width <= height * (cols * 1.25 / rows). */
+/* Stickers keep the dino art's 5:4 shape. The grid's width is capped so all
+   rows fit the available height: width <= height * (cols * 1.25 / rows). */
 .sticker-grid {
   --cols: 4; /* 16 dinos: a neat 4x4 on any screen shape */
   --rows: 4;
@@ -482,6 +578,18 @@ button:focus-visible { outline: 5px solid #42a5f5; outline-offset: 4px; }
 @keyframes glow {
   0%, 100% { box-shadow: 0 0 0 4px var(--sun), var(--shadow); }
   50% { box-shadow: 0 0 0 14px var(--sun), var(--shadow); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes puff {
+  from { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
+  to { transform: translate(-50%, -120%) scale(1.3); opacity: 0; }
+}
+@keyframes eaten {
+  60% { transform: translateY(-60%) scale(0.8); opacity: 1; }
+  to { transform: translateY(-80%) scale(0.1); opacity: 0; }
 }
 @keyframes confetti {
   to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; }
