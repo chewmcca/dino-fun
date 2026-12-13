@@ -359,9 +359,8 @@ button:focus-visible { outline: 5px solid #42a5f5; outline-offset: 4px; }
   font-size: clamp(22px, 4vw, 34px);
   font-weight: 800;
 }
-/* Stickers keep the dino art's 5:4 shape. Rather than stretching rows to
-   fill the screen (tall, thin cards), size the grid's width so all rows fit
-   the available height: width <= height * (cols * 1.25 / rows). */
+/* Stickers keep the dino art's 5:4 shape. The grid's width is capped so all
+   rows fit the available height: width <= height * (cols * 1.25 / rows). */
 .sticker-grid {
   --cols: 4; /* 16 dinos: a neat 4x4 on any screen shape */
   --rows: 4;
