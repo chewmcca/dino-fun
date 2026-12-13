@@ -35,6 +35,7 @@ pub const ASSETS: &[Asset] = assets! {
     "js/games/find.js" => JS,
     "js/games/match.js" => JS,
     "js/games/colour.js" => JS,
+    "js/facts.js" => JS,
 };
 
 pub fn get(path: &str) -> Option<&'static Asset> {

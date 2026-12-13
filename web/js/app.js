@@ -8,6 +8,7 @@ import { feed } from './games/feed.js';
 import { find } from './games/find.js';
 import { match } from './games/match.js';
 import { colour } from './games/colour.js';
+import { FACTS } from './facts.js';
 
 const GAMES = {
   eggs: { title: 'Egg Hatch', say: 'Egg hatch!', start: eggs, icon: () => art(eggSVG(1)) },
@@ -212,6 +213,13 @@ function showGame(key) {
 }
 
 /** Award a sticker, preferring one this child doesn't have yet. */
+/** "You got a T-Rex sticker! Did you know? T-Rex had teeth as big as bananas!" */
+function stickerAnnouncement(id) {
+  const got = `You got a ${DINOS[id].name} sticker!`;
+  const facts = FACTS[id];
+  return facts?.length ? `${got} Did you know? ${pick(facts)}` : got;
+}
+
 async function win(key, candidates = DINO_IDS) {
   const p = state.current;
   const unseen = candidates.filter((id) => !p.stickers[id]);
@@ -220,7 +228,7 @@ async function win(key, candidates = DINO_IDS) {
 
   sound.yay();
   confetti(60);
-  setTimeout(() => speak(`You got a ${DINOS[dino].name} sticker!`), 500);
+  setTimeout(() => speak(stickerAnnouncement(dino)), 500);
 
   const close = (then) => () => {
     sound.pop();
